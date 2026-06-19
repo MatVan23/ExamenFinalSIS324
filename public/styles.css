@@ -1,0 +1,857 @@
+/* variables del Sistema iOS de Apple */
+:root {
+    --system-blue: #007AFF;
+    --system-blue-light: rgba(0, 122, 255, 0.15);
+    --system-green: #34C759;
+    --system-green-light: rgba(52, 199, 89, 0.15);
+    --system-orange: #FF9500;
+    --system-orange-light: rgba(255, 149, 0, 0.15);
+    --system-red: #FF3B30;
+    --system-red-light: rgba(255, 59, 48, 0.15);
+    
+    /* Colores del Sistema - Modo Claro por Defecto */
+    --background: #F2F2F7;
+    --card-background: #FFFFFF;
+    --text-primary: #1C1C1E;
+    --text-secondary: #8E8E93;
+    --border-color: #E5E5EA;
+    --input-background: #F2F2F7;
+    --tab-bar-background: rgba(255, 255, 255, 0.8);
+    --tab-bar-border: rgba(0, 0, 0, 0.1);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    --shadow-active: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Modo Oscuro Automático del Sistema (iOS Dark Mode) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #000000;
+        --card-background: #1C1C1E;
+        --text-primary: #FFFFFF;
+        --text-secondary: #8E8E93;
+        --border-color: #2C2C2E;
+        --input-background: #2C2C2E;
+        --tab-bar-background: rgba(28, 28, 30, 0.8);
+        --tab-bar-border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        --shadow-active: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Reseteo y Estilos Generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Contenedor de la Aplicación (Diseñado tipo App de iPad o iPhone según dispositivo) */
+.app-container {
+    width: 100%;
+    max-width: 600px; /* Tamaño móvil / tablet vertical */
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 90px; /* Margen para la barra de pestañas */
+    min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+    .app-container {
+        max-width: 900px; /* Vista expandida para pantallas de escritorio */
+    }
+}
+
+/* Cabecera Estilo iOS */
+.app-header {
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.header-subtext {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.station-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--system-blue);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--input-background);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.status-indicator-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--system-green);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Contenido Principal */
+.app-main {
+    padding: 20px 24px;
+    flex-grow: 1;
+}
+
+/* Vistas de la SPA (Transiciones simples) */
+.app-view {
+    display: none;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.app-view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.view-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    margin-bottom: 4px;
+}
+
+.view-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* Componente Tarjeta (iOS Rounded Card) */
+.card {
+    background-color: var(--card-background);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+    /* Efecto de tap/click de Apple */
+    transform: scale(0.995);
+}
+
+/* Grid de Tanques */
+.tanques-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 600px) {
+    .tanques-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Tarjeta del Tanque */
+.tanque-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+}
+
+.tanque-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.tanque-id {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.tanque-fuel {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.fuel-gasolina {
+    background-color: var(--system-blue-light);
+    color: var(--system-blue);
+}
+
+.fuel-diesel {
+    background-color: var(--system-orange-light);
+    color: var(--system-orange);
+}
+
+.tanque-body {
+    margin-bottom: 15px;
+}
+
+.tanque-level-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.tanque-litros {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.tanque-cap {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Barra de progreso de Tanque estilo iOS */
+.tanque-progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: var(--input-background);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tanque-progress-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s ease;
+}
+
+.fill-normal {
+    background-color: var(--system-green);
+}
+
+.fill-warning {
+    background-color: var(--system-orange);
+}
+
+.fill-danger {
+    background-color: var(--system-red);
+}
+
+/* Alertas de Tanque */
+.tanque-alert-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-top: 10px;
+    text-align: center;
+    display: inline-block;
+}
+
+.badge-danger {
+    background-color: var(--system-red-light);
+    color: var(--system-red);
+}
+
+.badge-warning {
+    background-color: var(--system-orange-light);
+    color: var(--system-orange);
+}
+
+.badge-success {
+    background-color: var(--system-green-light);
+    color: var(--system-green);
+}
+
+/* Formularios de Configuración e Ingresos estilo iOS */
+.form-card {
+    background-color: var(--card-background);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 20px;
+}
+
+@media (min-width: 600px) {
+    .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    padding-left: 2px;
+}
+
+input, select {
+    width: 100%;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-background);
+    color: var(--text-primary);
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--system-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input-suffix {
+    position: absolute;
+    right: 16px;
+    top: 36px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.form-help {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    padding-left: 2px;
+}
+
+.section-divider-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--system-blue);
+    margin: 25px 0 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+/* Botones estilo iOS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 0 24px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    width: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--system-blue);
+    color: #FFFFFF;
+}
+
+.btn-primary:disabled {
+    background-color: var(--border-color);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background-color: var(--input-background);
+    color: var(--system-blue);
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Panel de Información del Cliente (Nueva Venta) */
+.cliente-info-panel {
+    background-color: var(--input-background);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cliente-info-panel.hidden {
+    display: none;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--text-secondary);
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.badge-active {
+    background-color: var(--system-green-light);
+    color: var(--system-green);
+}
+
+.badge-suspended {
+    background-color: var(--system-red-light);
+    color: var(--system-red);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--text-secondary);
+}
+
+.info-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.highlight-row {
+    background-color: var(--card-background);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.sub-row {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-top: 8px;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+.color-primary {
+    color: var(--system-blue);
+}
+
+.color-success {
+    color: var(--system-green);
+}
+
+/* Alertas */
+.alert-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.alert-danger {
+    background-color: var(--system-red-light);
+    color: var(--system-red);
+    border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
+.alert-box.hidden {
+    display: none;
+}
+
+/* Segmented Control de iOS */
+.segmented-control {
+    display: flex;
+    background-color: var(--input-background);
+    padding: 3px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.segment-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.segment-btn.active {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Contenido de pestañas */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Tablas Minimalistas de iOS */
+.table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+.table th {
+    background-color: var(--input-background);
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 12px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Modal de Comprobante (Apple Wallet Receipt) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+/* Estilo Recibo */
+.receipt-container {
+    background-color: var(--input-background);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    border: 1px dashed var(--border-color);
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.receipt-logo {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: var(--system-blue);
+    border-radius: 50%;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.receipt-logo::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 20px;
+    border: solid white;
+    border-width: 0 4px 4px 0;
+    transform: rotate(45deg);
+    left: 14px;
+    top: 7px;
+}
+
+.receipt-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.receipt-header p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.receipt-divider {
+    border-top: 1px dashed var(--border-color);
+    margin: 15px 0;
+}
+
+.receipt-divider-light {
+    border-top: 1px solid var(--border-color);
+    margin: 10px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.total-row {
+    font-size: 16px;
+    padding: 4px 0;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.receipt-footer .small {
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* iOS Tab Bar Inferior */
+.app-tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    height: 64px;
+    background-color: var(--tab-bar-background);
+    border-top: 1px solid var(--tab-bar-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 90;
+}
+
+@media (min-width: 1024px) {
+    .app-tab-bar {
+        max-width: 900px;
+    }
+}
+
+.tab-item {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 6px 0;
+    width: 20%;
+    transition: color 0.2s ease;
+}
+
+.tab-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+    stroke-width: 2;
+    transition: transform 0.2s ease;
+}
+
+.tab-label {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* Tab item activo */
+.tab-item.active {
+    color: var(--system-blue);
+}
+
+.tab-item.active .tab-icon {
+    transform: scale(1.05);
+}
+
+/* Skeletal loadings para cargando */
+.skeleton-card {
+    background: linear-gradient(90deg, var(--input-background) 25%, var(--border-color) 50%, var(--input-background) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    height: 180px;
+    border-radius: 16px;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Clases de utilidad */
+.hidden {
+    display: none !important;
+}

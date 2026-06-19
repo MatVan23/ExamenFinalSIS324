@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Logs y Archivos Temporales
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Entorno y Configuración local
+.env
+.DS_Store
+
+# Nota: Dejamos fuera mavillara.db de este gitignore para que se suba a GitHub con los datos de prueba
+# creados localmente, facilitando la calificación al docente.
